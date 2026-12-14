@@ -1,0 +1,73 @@
+[project]
+name = 'admin'
+version = '0.1.0'
+description = 'BasketGame common admin panel'
+readme = 'README.md'
+requires-python = '>=3.12'
+
+dependencies = [
+    'alembic>=1.20.1',
+    'argon2-cffi>=25.1.0',
+    'asyncpg>=0.31.0',
+    'fastapi>=0.141.1',
+    'greenlet>=3.5.6',
+    'models',
+    'markupsafe>=3.0.3',
+    'pydantic-settings>=2.15.0',
+    'sqladmin[full]>=0.32.0',
+    'sqlalchemy>=2.1.0',
+    'starlette>=1.7.0',
+    'structlog>=26.1.0',
+    'uvicorn>=0.54.0',
+    'wtforms>=3.2.2',
+]
+
+[dependency-groups]
+dev = [
+    'grpcio-tools>=1.66.0',
+    'pytest>=8.0.0',
+    'pytest-asyncio>=0.23.0',
+    'ruff>=0.3.0',
+    'testcontainers[postgres]>=4.15.0',
+    'watchfiles>=0.21.0',
+]
+
+# Конфигурация Pytest
+[tool.pytest.ini_options]
+asyncio_mode = 'auto'
+testpaths = ['tests']
+python_files = ['test_*.py']
+
+# Конфигурация Ruff (Линтер + Сортировщик импортов)
+[tool.ruff]
+line-length = 79
+target-version = 'py314'
+src = ['src']
+extend-exclude = [
+    'alembic/*',
+    'src/protos/*_pb2.py',
+    'src/protos/*_pb2_grpc.py',
+    'src/protos/*_pb2.pyi'
+]
+
+[tool.ruff.lint]
+select = [
+    'E',  # Ошибки стиля кода (pycodestyle)
+    'W',  # Предупреждения стиля кода (pycodestyle)
+    'F',  # Ошибки логики (pyflakes)
+    'I',  # Автоматическая сортировка импортов (isort)
+    'B',  # Потенциальные баги (flake8-bugbear)
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = 'single'
+
+[tool.ruff.lint.isort]
+known-first-party = ['src']
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+models = { path = '../models', editable = true }
